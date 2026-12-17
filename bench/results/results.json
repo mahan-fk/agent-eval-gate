@@ -1,0 +1,38 @@
+{
+  "operations": [
+    {
+      "name": "runSuite stable k=8",
+      "medianMs": 0.265,
+      "p95Ms": 0.876,
+      "runs": 30
+    },
+    {
+      "name": "runSuite regressed k=8",
+      "medianMs": 0.182,
+      "p95Ms": 0.213,
+      "runs": 30
+    },
+    {
+      "name": "detectFlips stable vs regressed k=8",
+      "medianMs": 0.056,
+      "p95Ms": 0.071,
+      "runs": 30
+    },
+    {
+      "name": "agreementStats + emitPolicy",
+      "medianMs": 0.031,
+      "p95Ms": 0.136,
+      "runs": 30
+    },
+    {
+      "name": "gateResults stable k=8",
+      "medianMs": 0.015,
+      "p95Ms": 0.044,
+      "runs": 30
+    }
+  ],
+  "env": {
+    "bunVersion": "1.3.14",
+    "platform": "linux"
+  }
+}

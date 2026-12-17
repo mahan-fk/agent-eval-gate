@@ -1,0 +1,6 @@
+name,medianMs,p95Ms,runs
+runSuite stable k=8,0.265,0.876,30
+runSuite regressed k=8,0.182,0.213,30
+detectFlips stable vs regressed k=8,0.056,0.071,30
+agreementStats + emitPolicy,0.031,0.136,30
+gateResults stable k=8,0.015,0.044,30
