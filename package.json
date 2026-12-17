@@ -1,0 +1,26 @@
+{
+  "name": "agent-eval-gate",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "agent-eval-gate": "./src/cli/index.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "lint": "bunx biome check .",
+    "format": "bunx biome check --write .",
+    "typecheck": "bunx tsc --noEmit",
+    "gate": "bun run scripts/gate.ts",
+    "bench": "bun run bench/bench.ts",
+    "chart": "bun run bench/chart.ts"
+  },
+  "dependencies": {
+    "commander": "15.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "1.4.5",
+    "fast-check": "5.0.0",
+    "typescript": "7.0.2"
+  }
+}
