@@ -1,0 +1,13 @@
+# Limitations
+
+The harness is deliberately narrow. These are the boundaries worth knowing before relying on it.
+
+- **Replay, not live driving.** The harness replays recorded tool scripts (`ToolScript.turns`) and never executes real tool calls against real services. It evaluates behaviour that was recorded elsewhere; it cannot discover that a live agent would behave differently than its recording.
+- **Token counts are size estimates.** `floor(JSON bytes / 4)` is not a tokenizer. It is stable and deterministic, but real token counts for the same content will differ (typically by tens of percent, more for Persian text where UTF-8 expands bytes per character). Costs derived from these counts inherit the estimate. Budget decisions at fine margins should not trust them to the token.
+- **Recorded time is not wall-clock time.** `recordedMs` sums recorded per-turn durations plus a fixed 15 ms per-turn overhead. It measures what the recording says, not how long anything takes on your machine; budget breaches flag inflated recordings, not slow runs.
+- **The judge is rule-based.** `final-text` is substring containment and `structured-output` is required-key presence. Open-ended answer quality, tone, or correctness beyond the recorded needle cannot be judged. The live LLM judge is an unimplemented integration point (`createLiveLlmJudge` throws on use).
+- **tool-args is one-directional.** Dropped trailing calls still pass the tool-args check because only the executed prefix is compared. This is intentional (tool-sequence catches drops) but means a tool-args-only suite can under-report truncated behaviour.
+- **The corpora are synthetic.** The 8-task suites and the 96-row calibration corpus are generated fixtures with hand-set joint counts. They demonstrate the mechanics and pin the oracle values; they are not evidence about any real agent or any real judge's quality on production traffic.
+- **Calibration is per criterion and language, nothing finer.** Cells are (criterion, language) pairs with the default policy requiring n >= 20. The shipped corpus has exactly 24 rows per cell; smaller corpora would be BLOCKED on sample count regardless of agreement.
+- **Coverage exemption for the CLI.** `src/cli/index.ts` does not appear in the in-process coverage table because integration tests spawn it as a subprocess (which is the honest way to test exit codes). Its branch coverage is therefore not measured, only its behaviour through the process boundary.
+- **Bun-locked.** `bun:test`, Bun's coverage output format and Bun's script runner are load-bearing for the gate and CI. Portability to Node's test runner was not a goal.
