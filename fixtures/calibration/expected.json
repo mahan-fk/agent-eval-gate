@@ -1,0 +1,48 @@
+{
+  "cells": [
+    {
+      "criterion": "final-text",
+      "language": "en",
+      "n": 24,
+      "agreements": 23,
+      "agreementRate": "23/24",
+      "agreementRateValue": 0.9583333333,
+      "kappa": "10/11",
+      "kappaValue": 0.9090909091,
+      "verdict": "ALLOWED"
+    },
+    {
+      "criterion": "final-text",
+      "language": "fa",
+      "n": 24,
+      "agreements": 22,
+      "agreementRate": "11/12",
+      "agreementRateValue": 0.9166666667,
+      "kappa": "37/45",
+      "kappaValue": 0.8222222222,
+      "verdict": "ALLOWED"
+    },
+    {
+      "criterion": "tool-args",
+      "language": "en",
+      "n": 24,
+      "agreements": 20,
+      "agreementRate": "5/6",
+      "agreementRateValue": 0.8333333333,
+      "kappa": "27/43",
+      "kappaValue": 0.6279069767,
+      "verdict": "ALLOWED"
+    },
+    {
+      "criterion": "tool-args",
+      "language": "fa",
+      "n": 24,
+      "agreements": 16,
+      "agreementRate": "2/3",
+      "agreementRateValue": 0.6666666667,
+      "kappa": "1/3",
+      "kappaValue": 0.3333333333,
+      "verdict": "BLOCKED"
+    }
+  ]
+}

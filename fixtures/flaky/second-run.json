@@ -1,0 +1,62 @@
+{
+  "suite": "fixtures/flaky",
+  "trials": 1,
+  "baseSeed": 0,
+  "results": [
+    {
+      "taskId": "task-01",
+      "language": "en",
+      "trialIndex": 0,
+      "seed": 7,
+      "variantIndex": 0,
+      "variantLabel": "base",
+      "verdicts": {
+        "tool-args": false
+      },
+      "passed": false,
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 20,
+        "totalTokens": 30
+      },
+      "costUsd": 0.0000135,
+      "recordedMs": 123
+    },
+    {
+      "taskId": "task-02",
+      "language": "fa",
+      "trialIndex": 0,
+      "seed": 11,
+      "variantIndex": 0,
+      "variantLabel": "base",
+      "verdicts": {
+        "final-text": true
+      },
+      "passed": true,
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 24,
+        "totalTokens": 36
+      },
+      "costUsd": 0.0000162,
+      "recordedMs": 200
+    }
+  ],
+  "flips": [],
+  "totals": {
+    "tasks": 2,
+    "passAtK": 0.5,
+    "failingTasks": [
+      {
+        "taskId": "task-01",
+        "passed": 0,
+        "trials": 1
+      }
+    ],
+    "totalInputTokens": 22,
+    "totalOutputTokens": 44,
+    "totalTokens": 66,
+    "totalCostUsd": 0.0000297,
+    "totalRecordedMs": 323
+  }
+}
