@@ -1,6 +1,7 @@
 {
   "name": "agent-eval-gate",
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "agent-eval-gate": "./src/cli/index.ts"
