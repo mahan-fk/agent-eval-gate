@@ -18,20 +18,20 @@ A marginal agent that fails half its trials still prints 1/1 on a lucky sample. 
 
 The flaky fixture is the one I keep showing people: run one looks fine, run two looks fine, and only comparing them surfaces "task-01, seed 7, tool-args: true then false." Two green runs, one hidden defect.
 
-Honest limitation: the demo corpus is 8 synthetic tasks (5 English, 3 Persian), not production traffic, and kappa measures a judge's stability against human labels, not its correctness.
+The demo corpus is 8 synthetic tasks (5 English, 3 Persian), not production traffic — and kappa measures a judge's stability against human labels, not its correctness.
 
-Reproduce the flip, or point pass^k at your own suite: [GITHUB_REPOSITORY_URL]
+Reproduce the flip, or point pass^k at your own suite: https://github.com/mahan-fk/agent-eval-gate
 
 #AIEvals #AgentEvals
 
 ## 2. POSTING NOTES
 
-- **Character count:** 1,273 characters including hashtags and the placeholder link (measured by the campaign verification script on 2026-12-18, after the QA hook revision; target band 1,200–2,000).
-- **Hook rationale (first ~140 chars):** "My agent suite passed 8 of 8 tasks on a single run. The same suite replayed 4 times: task-05 failed half its trials." First-person declaration plus a hard, checkable number (8/8, then 2/4 on task-05); no near-ship dramatization, and the post states the corpus is synthetic. Campaign research (within-person data, 116K posts) measured question openers at −17% and "you"-addressed openers at −10%; the first-person concrete-number shape avoids both. The number is reproducible by anyone who clones the repo, which invites the verification click.
+- **Character count:** 1,275 characters including hashtags and the repository link (re-measured by code after the 2026-12-19 reconciliation edits; target band 1,200–2,000).
+- **Hook rationale (first ~140 chars):** "My agent suite passed 8 of 8 tasks on a single run. The same suite replayed 4 times: task-05 failed half its trials." First-person declaration plus a hard, checkable number (8/8, then 2/4 on task-05 at k=4 — the replay count in the hook is the k=4 run); no near-ship dramatization, and the post states the corpus is synthetic. Campaign research (within-person data, 116K posts) measured question openers at −17% and "you"-addressed openers at −10%; the first-person concrete-number shape avoids both. The number is reproducible by anyone who clones the repo, which invites the verification click. Both replays verified by execution on 2026-12-19: k=4 → task-05 2/4 (gate exit 1), k=8 → task-05 4/8 (gate exit 1); the README and BENCHMARKS.md document both.
 - **Link placement:** the repo link sits in the post body per the campaign research decision (first-comment links cost clicks; body links cost ~13% of reactions on personal profiles but convert better). If reach matters more than clicks for this post, use the fallback below.
 - **First-comment fallback (if you move the link out of the body):**
 
-  > Repo: [GITHUB_REPOSITORY_URL]
+  > Repo: https://github.com/mahan-fk/agent-eval-gate
   >
   > Reproduce the regressed-suite gate in two commands:
   >

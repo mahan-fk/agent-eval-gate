@@ -6,10 +6,10 @@ Pre-publication checklist. Items marked AUTHOR need a decision only the reposito
 
 - [x] `bun test`: 241 pass / 0 fail / 1,434 expect() calls, 8 files
 - [x] `bun run gate`: 8/8 checks, `GATE PASSED — all checks green.`
-- [x] Git: 5 commits, tag `v0.1.0`
-- [x] LICENSE: MIT file added at campaign packaging, `Copyright (c) 2026 Mahan` (matches the other four repositories) — AUTHOR: confirm holder name; package.json `license` field set to MIT at packaging
+- [x] Git: 7 commits, tag `v0.1.0`, clean working tree at packaging time
+- [x] LICENSE: MIT file added at campaign packaging, `Copyright (c) 2026 Mahan` (matches the other five repositories) — holder line confirmed by the author (2026-12-19); package.json `license` field set to MIT at packaging
 - [x] SECURITY.md, CHANGELOG.md, DECISIONS.md, LIMITATIONS.md, FAILURES.md, BENCHMARKS.md, docs/architecture.md present
-- [ ] AUTHOR: confirm the GitHub username (affects nothing in the README — no personal claims are made — but the release notes are posted under it)
+- [x] GitHub username confirmed: `mahan-fk` (2026-12-19); release notes will be posted under it
 
 ## 2. Repository description and topics (paste-ready)
 
@@ -25,10 +25,12 @@ Topics (10):
 agent-evals  llm-agents  pass-at-k  evaluation  llm-as-judge  flaky-tests  ci  typescript  bun  testing
 ```
 
-## 3. Placeholders to replace after the repo URL exists
+## 3. Repository-URL check (already applied 2026-12-19)
+
+All `[GITHUB_REPOSITORY_URL]` placeholders in this repository were replaced with `https://github.com/mahan-fk/agent-eval-gate`. Verify before pushing (expect no output):
 
 ```bash
-grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md   # replace all with the real URL
+grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md RELEASE_CHECKLIST.md   # no matches expected
 ```
 
 ## 4. After first push
@@ -37,11 +39,11 @@ grep -rn "GITHUB_REPOSITORY_URL" README.md LINKEDIN_POST.md   # replace all with
 - [ ] After the first green run, add the CI badge to the README status line:
 
 ```markdown
-[![CI](https://github.com/<owner>/agent-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/agent-eval-gate/actions/workflows/ci.yml)
+[![CI](https://github.com/mahan-fk/agent-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/mahan-fk/agent-eval-gate/actions/workflows/ci.yml)
 ```
 
 - [ ] Verify the workflow filename in the Actions URL before pasting.
-- [ ] Optional npm publish (AUTHOR decision). If published, update the README status line ("Not yet published to npm") and consider the npm badge `https://img.shields.io/npm/v/agent-eval-gate`.
+- [ ] Optional npm publish (deferred by the author, 2026-12-19; README keeps "not yet published to npm; install from source"). If published, update the README status line ("Not yet published to npm") and consider the npm badge `https://img.shields.io/npm/v/agent-eval-gate`.
 
 ## 5. Release v0.1.0
 
@@ -64,14 +66,14 @@ First tagged release.
 ## 6. Security and hygiene
 
 - [x] SECURITY.md present
-- [ ] Run `git log -p | grep -iE "api[_-]?key|secret|token" | head` once before pushing (expected: no hits; note `AGENT_EVAL_GATE_LLM_KEY` is a documented *name* of an unimplemented integration point, not a secret)
+- [ ] Run `git log -p | grep -iE "api[_-]?key|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|github_pat_|sk-[A-Za-z0-9]{20}|PRIVATE KEY|Bearer [A-Za-z0-9._-]{20}" | head` once before pushing (expected: no hits; note `AGENT_EVAL_GATE_LLM_KEY` is a documented *name* of an unimplemented integration point, not a secret)
 - [x] .gitignore excludes node_modules; no local paths in committed files
 - [x] Actions permissions: read-only contents; no secrets required (verified in ci.yml)
 
 ## 7. Manual verification (fresh clone)
 
 ```bash
-git clone <repo> && cd agent-eval-gate
+git clone https://github.com/mahan-fk/agent-eval-gate && cd agent-eval-gate
 bun install
 bun test                                                          # expect: 241 pass, 0 fail
 bun run gate                                                      # expect: GATE PASSED
@@ -83,4 +85,4 @@ Then open the README on github.com and check: the Mermaid pipeline renders, the 
 
 ## 8. LinkedIn launch
 
-This repository is post #3 in the campaign order (see the campaign PUBLICATION_PLAN). The final post is `LINKEDIN_POST.md` in this repo; replace `[GITHUB_REPOSITORY_URL]`, do one human editorial pass, and keep the two reserved reply facts (Anthropic's correlated-failure anecdote; the en-0.628-ALLOWED vs fa-0.333-BLOCKED kappa pair) for comments.
+This repository is post #3 in the campaign order (see the campaign PUBLICATION_PLAN). The final post is `LINKEDIN_POST.md` in this repo (the repository URL is already in the post body); do one human editorial pass, and keep the two reserved reply facts (Anthropic's correlated-failure anecdote; the en-0.628-ALLOWED vs fa-0.333-BLOCKED kappa pair) for comments.

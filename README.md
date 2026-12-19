@@ -2,7 +2,7 @@
 
 Deterministic record/replay gate harness for tool-calling agents: pass^k, flip detection, and per-language judge calibration.
 
-**Status:** v0.1.0, pre-release. Not yet published to npm; no external users. Install from source (below). Source: [GITHUB_REPOSITORY_URL]
+**Status:** v0.1.0, pre-release. Not yet published to npm; no external users. Install from source (below). Source: https://github.com/mahan-fk/agent-eval-gate
 
 `agent-eval-gate` is a CI gate harness for tool-calling agents. It replays recorded tool traffic under `k` independent seeds, judges every trial with rule-based checks, and refuses to certify a suite from a single green run: a task only passes pass^k when *all* `k` trials pass, verdict flips between identical replays fail the gate, and the judge itself must be calibrated per criterion *and per language* before its verdicts are allowed to count. It ships as a CLI (`run`, `gate`, `calibrate`, `report`) and as a small TypeScript library whose only runtime dependency is `commander`.
 
@@ -42,7 +42,7 @@ The gate names the task, the trial count, and the metric that failed. That is th
 Install from source (Bun 1.3.14 or newer):
 
 ```bash
-git clone [GITHUB_REPOSITORY_URL] agent-eval-gate
+git clone https://github.com/mahan-fk/agent-eval-gate agent-eval-gate
 cd agent-eval-gate
 bun install
 ```
